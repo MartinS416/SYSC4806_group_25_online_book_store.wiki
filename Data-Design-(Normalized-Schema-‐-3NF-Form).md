@@ -1,6 +1,4 @@
-# 📚 Data Design (Normalized Schema - 3NF)
-
-## Table of Contents
+# Table of Contents
 - [Overview](#overview)
 - [Database (DB) Schema](#database-db-schema)
 - [Entity-Relationship Diagram (ERD)](#entity-relationship-diagram-erd)
@@ -13,13 +11,13 @@
 
 ---
 
-## Overview
+# Overview
 This page documents the **normalized database schema** for the Online Bookstore project in **Third Normal Form (3NF)**.  
 It addresses redundancy and scalability by introducing lookup tables and many-to-many relationships for authors and categories.
 
 ---
 
-## Database (DB) Schema
+# Database (DB) Schema
 - **Type**: Relational (MySQL)
 - **Purpose**: Ensure transactional integrity and **3NF** for data consistency.
 - **Main Entities**:
@@ -34,7 +32,7 @@ It addresses redundancy and scalability by introducing lookup tables and many-to
 
 ---
 
-## Entity-Relationship Diagram (ERD)
+# Entity-Relationship Diagram (ERD)
 *(Placeholder for diagram — will be added in Step 4)*  
 ### Key relationships
 - `Customer` → `Address`, `Cart`, `Orders`
@@ -47,7 +45,7 @@ It addresses redundancy and scalability by introducing lookup tables and many-to
 
 ---
 
-## Table Definitions
+# Table Definitions
 | Table Name       | Column Name    | Data Type    | Constraint | Description            |
 |-------------------|---------------|-------------|-----------|------------------------|
 | `Customer`        | `id`          | `BIGINT`    | PK        | Unique ID             |
@@ -61,8 +59,8 @@ It addresses redundancy and scalability by introducing lookup tables and many-to
 
 ---
 
-## Relationships and Integrity Constraints
-### Foreign Keys
+# Relationships and Integrity Constraints
+## Foreign Keys
 - `Address.customer_id` → `Customer.id`
 - `Cart.customer_id` → `Customer.id`
 - `CartItem.cart_id` → `Cart.id`
@@ -74,41 +72,41 @@ It addresses redundancy and scalability by introducing lookup tables and many-to
 - `Orders.status_id` → `OrderStatus.id`
 - `Payment.method_id` → `PaymentMethod.id`
 - `Payment.status_id` → `PaymentStatus.id`
-### Integrity
+## Integrity
 - Cascading deletes for `Cart` → `CartItem`.
 - Orders retain historical snapshots of customer info.
 
 ---
 
-## Data Flow and Access Patterns
-### CRUD
+# Data Flow and Access Patterns
+## CRUD (`create`, `read`, `update`, `delete`)
 - **Customers** `register`/`login`.
 - **Books** queried with `authors` and `categories`.
 - `Cart` operations (`add`/`remove` items).
 - **Orders** created from _carts_.
 - **Payments** processed per `order`.
-### Indexing
+## Indexing
 - Foreign keys indexed for joins.
 - Unique indexes on `email` and `username`.
 
 ---
 
-## Migration and Versioning Considerations
+# Migration and Versioning Considerations
 - Schema version: `v2.1` (Normalized).
-### Future migrations
+## Future migrations
 - Add **roles** or **merchant-user** separation.
 - Introduce `recommendation` tables.
 
 ---
 
-## Security and Compliance
+# Security and Compliance
 - Passwords hashed with BCrypt.
 - Access controlled via _Spring Security_.
 - Sensitive data (`email, payment`) protected by HTTPS and DB constraints.
 
 ---
 
-## Appendices
+# Appendices
 <details>
 <summary>DDL Scripts</summary>
 
