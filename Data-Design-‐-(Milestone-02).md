@@ -1,6 +1,4 @@
-# 📚 Data Design (Milestone 02)
-
-## Table of Contents
+# Table of Contents
 - [Overview](#overview)
 - [Database (DB) Schema](#database-db-schema)
 - [Entity-Relationship Diagram (ERD)](#entity-relationship-diagram-erd)
@@ -13,13 +11,13 @@
 
 ---
 
-## Overview
+# Overview
 This page documents the **current database schema** for the Online Bookstore project.  
 It reflects the initial implementation based on the _'Milestone-02'_ prototype without normalization or role-based changes.
 
 ---
 
-## Database (DB) Schema
+# Database (DB) Schema
 - **Type**: Relational (MySQL)
 - **Rationale**: **ACID** (Atomicity, Consistency, Isolation, Durability) compliance for **transactional integrity**.
 - **Main Entities**:
@@ -33,9 +31,9 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-## Entity-Relationship Diagram (ERD)
+# Entity-Relationship Diagram (ERD)
 *(Placeholder for diagram — will be added in Step 4)*  
-### Key relationships
+## Key relationships
 - `Customer` → `Address`, `Cart`, `Orders`
 - `Cart` → `CartItem` → `Book`
 - `Orders` → `OrderLine` → `Book`
@@ -44,7 +42,7 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-## Table Definitions
+# Table Definitions
 | Table Name | Column Name | Data Type | Constraint | Description |
 |--------------|--------------|-------------|------------|-------------|
 | `Customer`   | `id`         | `BIGINT`    | PK         | Unique ID   |
@@ -58,8 +56,8 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-## Relationships and Integrity Constraints
-### Foreign Keys
+# Relationships and Integrity Constraints
+## Foreign Keys
 - `Address.customer_id` → `Customer.id`
 - `Cart.customer_id` → `Customer.id`
 - `CartItem.cart_id` → `Cart.id`
@@ -75,35 +73,35 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-## Data Flow and Access Patterns
-### CRUD
+# Data Flow and Access Patterns
+## CRUD
 - **Customers** `register`/`login`.
 - **Books** queried for catalog.
 - `Cart` operations (`add`/`remove` items).
 - **Orders** created from _carts_.
 - **Payments** processed _per order_.
-### Indexing
+## Indexing
 - Foreign keys indexed for joins.
 - Unique indexes on `email` and `username`.
 
 ---
 
-## Migration and Versioning Considerations
+# Migration and Versioning Considerations
 - Initial schema version: `v2.0`.
-### Future migrations
+## Future migrations
 - **Normalize** `authors`/`categories`.
 - Add **roles** or **merchant-user** separation
 
 ---
 
-## Security and Compliance
+# Security and Compliance
 - Passwords hashed with BCrypt.
 - Access controlled via Spring Security.
 - Sensitive data (`email, payment`) protected by HTTPS and DB constraints.
 
 ---
 
-## Appendices
+# Appendices
 <details>
 <summary>DDL Scripts</summary>
 
