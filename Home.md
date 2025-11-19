@@ -6,7 +6,7 @@ _This Wiki houses the project's relevant technical documentation._
 
 # List of Documentation
 ## Architectural and Technical Design Documents (TDD)
-### Data Design
+### [Data Design (Milestone-02)]
 1. Database (DB) Schema
 2. Entity Relationship Diagram (ERD)
 3. Table Definitions
