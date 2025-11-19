@@ -74,7 +74,7 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 ---
 
 # Data Flow and Access Patterns
-## CRUD
+## CRUD (`create`, `read`, `update`, `delete`)
 - **Customers** `register`/`login`.
 - **Books** queried for catalog.
 - `Cart` operations (`add`/`remove` items).
