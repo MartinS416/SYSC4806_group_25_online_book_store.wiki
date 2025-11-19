@@ -1,4 +1,4 @@
-# 📚 Online Bookstore Data Design
+# 📚 Data Design (Milestone 02)
 
 ## Table of Contents
 - [Overview](#overview)
