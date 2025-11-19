@@ -1,4 +1,4 @@
-# 📚 Online Bookstore Data Design (Normalized Schema - 3NF)
+# 📚 Data Design (Normalized Schema - 3NF)
 
 ## Table of Contents
 - [Overview](#overview)
