@@ -6,12 +6,5 @@ _This Wiki houses the project's relevant technical documentation._
 
 # List of Documentation
 ## Architectural and Technical Design Documents (TDD)
-### [Data Design (Milestone-02)]
-1. Database (DB) Schema
-2. Entity Relationship Diagram (ERD)
-3. Table Definitions
-4. Relationships and Integrity Constraints
-5. Data Flow and Access Patterns
-6. Migrations and Versioning Considerations
-7. Security and Compliance
-8. Appendices (Data Definition Language (DDL), References/ Standards Documentation)
+1. [Data Design (Milestone-02)]
+2. [Data Design (Normalized - 3NF](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Data-Design-(Normalized-Schema-%E2%80%90-3NF-Form))
