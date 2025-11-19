@@ -1,21 +1,34 @@
 # 📚 Online Bookstore Data Design
 
+## Table of Contents
+- [Overview](#overview)
+- [Database (DB) Schema](#database-db-schema)
+- [Entity-Relationship Diagram (ERD)](#entity-relationship-diagram-erd)
+- [Table Definitions](#table-definitions)
+- [Relationships and Integrity Constraints](#relationships-and-integrity-constraints)
+- [Data Flow and Access Patterns](#data-flow-and-access-patterns)
+- [Migration and Versioning Considerations](#migration-and-versioning-considerations)
+- [Security and Compliance](#security-and-compliance)
+- [Appendices](#appendices)
+
+---
+
 ## Overview
 This page documents the **current database schema** for the Online Bookstore project.  
 It reflects the initial implementation based on the _'Milestone-02'_ prototype without normalization or role-based changes.
 
 ---
 
-## Database Schema
+## Database (DB) Schema
 - **Type**: Relational (MySQL)
 - **Rationale**: **ACID** (Atomicity, Consistency, Isolation, Durability) compliance for **transactional integrity**.
 - **Main Entities**:
   - `Customer`: User _credentials_ and _profile_.
   - `Address`: Shipping addresses _linked to customers_.
-  - `Cart` & `CartItem`: Shopping cart and items.
+  - `Cart` &amp; `CartItem`: Shopping cart and items.
   - `Book`: `Catalog` of books.
-  - `Merchant` & `Shop`: Merchant _accounts and stores_.
-  - `Orders` & `OrderLine`: Orders and line items.
+  - and stores_.
+  - `Orders` &amp; `OrderLine`: Orders and line items.
   - `Payment`: Payment details.
 
 ---
@@ -39,9 +52,9 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 | `Customer`   | `email`      | `VARCHAR`   | UNIQUE     | Contact     |
 | `Book`       | `id`         | `BIGINT`    | PK         | Unique ID   |
 | `Book`       | `title`      | `VARCHAR`   | NOT NULL   | Book title  |
-| `Orders`     | `status`     | `ENUM`      | DEFAULT NEW| Order state |
+|UM`      | DEFAULT NEW| Order state |
 
-*(Full table definitions are included in [Appendices](link to section))*
+*(Full table definitions are included in [Appendices](#appendices))*
 
 ---
 
@@ -79,8 +92,7 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 - Initial schema version: `v2.0`.
 ### Future migrations
 - **Normalize** `authors`/`categories`.
-- Add **roles** or **merchant-user** separation.
-- Introduce `recommendation` tables.
+- Add **roles** or **merchant-user** separation
 
 ---
 
