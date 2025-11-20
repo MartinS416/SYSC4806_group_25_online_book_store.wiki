@@ -33,7 +33,126 @@ It addresses redundancy and scalability by introducing lookup tables and many-to
 ---
 
 # Entity-Relationship Diagram (ERD)
-*(Placeholder for diagram — will be added in Step 4)*  
+```mermaid
+erDiagram
+
+    CUSTOMER {
+        int id PK
+        string name
+        string email
+        string password
+    }
+
+    ADDRESS {
+        int id PK
+        int customer_id FK
+        string street
+        string city
+        string postal_code
+    }
+
+    CART {
+        int id PK
+        int customer_id FK
+    }
+
+    CARTITEM {
+        int id PK
+        int cart_id FK
+        int book_id FK
+        int quantity
+    }
+
+    BOOK {
+        int id PK
+        string title
+        decimal list_price
+        int stock
+    }
+
+    AUTHOR {
+        int id PK
+        string name
+    }
+
+    CATEGORY {
+        int id PK
+        string name
+    }
+
+    BOOKAUTHOR {
+        int book_id FK
+        int author_id FK
+    }
+
+    BOOKCATEGORY {
+        int book_id FK
+        int category_id FK
+    }
+
+    ORDERS {
+        int id PK
+        int customer_id FK
+        int address_id FK
+        int status_id FK
+        decimal total_amount
+        datetime created_at
+    }
+
+    ORDERLINE {
+        int id PK
+        int order_id FK
+        int book_id FK
+        int quantity
+        decimal unit_price
+        decimal line_total
+    }
+
+    PAYMENT {
+        int id PK
+        int order_id FK
+        decimal amount
+        int method_id FK
+        int status_id FK
+    }
+
+    ORDERSTATUS {
+        int id PK
+        string name
+    }
+
+    PAYMENTMETHOD {
+        int id PK
+        string name
+    }
+
+    PAYMENTSTATUS {
+        int id PK
+        string name
+    }
+
+
+    CUSTOMER ||--o{ ADDRESS : "has"
+    CUSTOMER ||--o{ CART : "owns"
+    CART ||--o{ CARTITEM : "contains"
+    CARTITEM }o--|| BOOK : "refers"
+
+    BOOK ||--o{ BOOKAUTHOR : "linked"
+    AUTHOR ||--o{ BOOKAUTHOR : "linked"
+
+    BOOK ||--o{ BOOKCATEGORY : "linked"
+    CATEGORY ||--o{ BOOKCATEGORY : "linked"
+
+    CUSTOMER ||--o{ ORDERS : "places"
+    ORDERS ||--o{ ORDERLINE : "contains"
+    ORDERLINE }o--|| BOOK : "refers"
+
+    ORDERS }o--|| ORDERSTATUS : "status"
+    PAYMENT }o--|| PAYMENTMETHOD : "method"
+    PAYMENT }o--|| PAYMENTSTATUS : "status"
+
+    ORDERS ||--|| PAYMENT : "paid by"
+```
 ### Key relationships
 - `Customer` → `Address`, `Cart`, `Orders`
 - `Cart` → `CartItem` → `Book`
