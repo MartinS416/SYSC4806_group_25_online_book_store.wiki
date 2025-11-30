@@ -1,23 +1,23 @@
 # Table of Contents
-- [Overview](#overview)
-- [Database (DB) Schema](#database-db-schema)
-- [Entity-Relationship Diagram (ERD)](#entity-relationship-diagram-erd)
-- [Table Definitions](#table-definitions)
-- [Relationships and Integrity Constraints](#relationships-and-integrity-constraints)
-- [Data Flow and Access Patterns](#data-flow-and-access-patterns)
-- [Migration and Versioning Considerations](#migration-and-versioning-considerations)
-- [Security and Compliance](#security-and-compliance)
-- [Appendices](#appendices)
+- [1. Overview](#overview)
+- [2. Database (DB) Schema](#database-db-schema)
+- [3. Entity-Relationship Diagram (ERD)](#entity-relationship-diagram-erd)
+- [4. Table Definitions](#table-definitions)
+- [5. Relationships and Integrity Constraints](#relationships-and-integrity-constraints)
+- [6. Data Flow and Access Patterns](#data-flow-and-access-patterns)
+- [7. Migration and Versioning Considerations](#migration-and-versioning-considerations)
+- [8. Security and Compliance](#security-and-compliance)
+- [9. Annexure](#annexure)
 
 ---
 
-# Overview
+# 1. Overview
 This page documents the **current database schema** for the Online Bookstore project.  
 It reflects the initial implementation based on the _'Milestone-02'_ prototype without normalization or role-based changes.
 
 ---
 
-# Database (DB) Schema
+# 2. Database (DB) Schema
 - **Type**: Relational (MySQL)
 - **Rationale**: **ACID** (Atomicity, Consistency, Isolation, Durability) compliance for **transactional integrity**.
 - **Main Entities**:
@@ -31,9 +31,110 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-# Entity-Relationship Diagram (ERD)
-*(Placeholder for diagram — will be added in Step 4)*  
-## Key relationships
+# 3. Entity-Relationship Diagram (ERD)
+
+```mermaid
+erDiagram
+    Customer {
+        BIGINT id
+        VARCHAR username
+        VARCHAR email
+        VARCHAR password
+        VARCHAR first_name
+        VARCHAR last_name
+        VARCHAR phone
+    }
+
+    Address {
+        BIGINT id
+        BIGINT customer_id
+        VARCHAR street
+        VARCHAR city
+        VARCHAR region
+        VARCHAR postcode
+        VARCHAR country
+    }
+
+    Cart {
+        BIGINT id
+        BIGINT customer_id
+        BOOLEAN active
+        TIMESTAMP created_at
+    }
+
+    CartItem {
+        BIGINT id
+        BIGINT cart_id
+        BIGINT book_id
+        INT quantity
+    }
+
+    Book {
+        BIGINT id
+        VARCHAR title
+        VARCHAR author
+        DECIMAL price
+        VARCHAR category
+        INT stock
+        BIGINT shop_id
+    }
+
+    Shop {
+        BIGINT id
+        VARCHAR name
+        BIGINT merchant_id
+    }
+
+    Merchant {
+        BIGINT id
+        VARCHAR name
+        VARCHAR email
+    }
+
+    Orders {
+        BIGINT id
+        BIGINT customer_id
+        BIGINT address_id
+        ENUM status
+        DECIMAL total_amount
+        TIMESTAMP created_at
+    }
+
+    OrderLine {
+        BIGINT id
+        BIGINT order_id
+        BIGINT book_id
+        INT quantity
+        DECIMAL price
+    }
+
+    Payment {
+        BIGINT id
+        BIGINT order_id
+        DECIMAL amount
+        ENUM method
+        ENUM status
+    }
+
+    Customer ||--o{ Address : ""
+    Customer ||--o{ Cart : ""
+    Cart ||--o{ CartItem : ""
+    CartItem }o--|| Book : ""
+    Customer ||--o{ Orders : ""
+    Orders ||--o{ OrderLine : ""
+    OrderLine }o--|| Book : ""
+    Orders ||--|| Payment : ""
+    Merchant ||--o{ Shop : ""
+    Shop ||--o{ Book : ""
+```
+
+## 3.1. Constraints Reference
+- **PK** (Primary Key): `id` in all tables
+- **FK** (Foreign Key): `*_id` fields reference parent tables
+- **UNIQUE**: `email` (Customer, Merchant), `username` (Customer), `order_id` (Payment)
+- **NOT NULL**: Most fields except optional attributes like `phone`, `unit`
+ 
+## 3.2. Key relationships
 - `Customer` → `Address`, `Cart`, `Orders`
 - `Cart` → `CartItem` → `Book`
 - `Orders` → `OrderLine` → `Book`
@@ -42,7 +143,7 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-# Table Definitions
+# 4. Table Definitions
 | Table Name | Column Name | Data Type | Constraint | Description |
 |--------------|--------------|-------------|------------|-------------|
 | `Customer`   | `id`         | `BIGINT`    | PK         | Unique ID   |
@@ -56,8 +157,8 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 
 ---
 
-# Relationships and Integrity Constraints
-## Foreign Keys
+# 5. Relationships and Integrity Constraints
+## 5.1. Foreign Keys
 - `Address.customer_id` → `Customer.id`
 - `Cart.customer_id` → `Customer.id`
 - `CartItem.cart_id` → `Cart.id`
@@ -67,43 +168,45 @@ It reflects the initial implementation based on the _'Milestone-02'_ prototype w
 - `OrderLine.order_id` → `Orders.id`
 - `OrderLine.book_id` → `Book.id`
 - `Payment.order_id` → `Orders.id`
-### Integrity
+
+### 5.1.1. Integrity
 - Cascading deletes for `Cart` → `CartItem`.
 - Orders retain historical snapshots of customer info.
 
 ---
 
-# Data Flow and Access Patterns
-## CRUD (`create`, `read`, `update`, `delete`)
+# 6. Data Flow and Access Patterns
+## 6.1. CRUD (`create`, `read`, `update`, `delete`)
 - **Customers** `register`/`login`.
 - **Books** queried for catalog.
 - `Cart` operations (`add`/`remove` items).
 - **Orders** created from _carts_.
 - **Payments** processed _per order_.
-## Indexing
+
+## 6.2. Indexing
 - Foreign keys indexed for joins.
 - Unique indexes on `email` and `username`.
 
 ---
 
-# Migration and Versioning Considerations
+# 7. Migration and Versioning Considerations
 - Initial schema version: `v2.0`.
-## Future migrations
+## 7.1. Future migrations
 - **Normalize** `authors`/`categories`.
 - Add **roles** or **merchant-user** separation
 
 ---
 
-# Security and Compliance
+# 8. Security and Compliance
 - Passwords hashed with BCrypt.
 - Access controlled via Spring Security.
 - Sensitive data (`email, payment`) protected by HTTPS and DB constraints.
 
 ---
 
-# Appendices
+# 9. Annexure
 <details>
-<summary>DDL Scripts</summary>
+<summary>9.1. DDL Scripts</summary>
 
 ```sql
 CREATE TABLE Merchant (
