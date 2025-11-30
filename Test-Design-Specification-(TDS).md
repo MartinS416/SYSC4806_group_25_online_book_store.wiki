@@ -8,9 +8,9 @@
 
 # 1. Test Cases by Package
 
-## Package: security/
+## 1.1. Package: `security/`
 
-### TC-SEC-01: Valid User Registration
+### 1.1.1. TC-SEC-01: Valid User Registration
 
 | Field | Value |
 |-------|-------|
@@ -24,7 +24,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-SEC-02: Duplicate Email Rejected
+### 1.1.2. TC-SEC-02: Duplicate Email Rejected
 
 | Field | Value |
 |-------|-------|
@@ -38,7 +38,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-SEC-03: Password Complexity Validation
+### 1.1.3. TC-SEC-03: Password Complexity Validation
 
 | Field | Value |
 |-------|-------|
@@ -63,7 +63,7 @@
 | "WeakPas1" | ✅ | Exactly 8 chars, meets all rules |
 | "SecurePass123!" | ✅ | Strong password |
 
-### TC-SEC-04: User Login Flow
+### 1.1.4. TC-SEC-04: User Login Flow
 
 | Field | Value |
 |-------|-------|
@@ -77,7 +77,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-SEC-05: User Repository Persistence
+### 1.1.5. TC-SEC-05: User Repository Persistence
 
 | Field | Value |
 |-------|-------|
@@ -91,7 +91,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-SEC-06: Security Config Access Control
+### 1.1.6. TC-SEC-06: Security Config Access Control
 
 | Field | Value |
 |-------|-------|
@@ -107,9 +107,9 @@
 
 ---
 
-## Package: inventory/
+## 1.2. Package: `inventory/`
 
-### TC-INV-01: Book Entity Validation
+### 1.2.1. TC-INV-01: Book Entity Validation
 
 | Field | Value |
 |-------|-------|
@@ -123,7 +123,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-INV-02: Book Search – Single Result
+### 1.2.2. TC-INV-02: Book Search – Single Result
 
 | Field | Value |
 |-------|-------|
@@ -137,7 +137,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-INV-03: Stock Availability Check
+### 1.2.3. TC-INV-03: Stock Availability Check
 
 | Field | Value |
 |-------|-------|
@@ -160,7 +160,7 @@
 | 1 | true | Minimum available |
 | 100 | true | Normal stock |
 
-### TC-INV-04: Book Repository Search Query
+### 1.2.4. TC-INV-04: Book Repository Search Query
 
 | Field | Value |
 |-------|-------|
@@ -174,7 +174,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-INV-05: Book Search Endpoint
+### 1.2.5. TC-INV-05: Book Search Endpoint
 
 | Field | Value |
 |-------|-------|
@@ -188,7 +188,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-INV-06: Admin Add Book
+### 1.2.6. TC-INV-06: Admin Add Book
 
 | Field | Value |
 |-------|-------|
@@ -204,9 +204,9 @@
 
 ---
 
-## Package: pos/ (Point-of-Sale)
+## 1.3. Package: `pos/` (Point-of-Sale)
 
-### TC-POS-01: Cart Entity & Item Validation
+### 1.3.1. TC-POS-01: Cart Entity & Item Validation
 
 | Field | Value |
 |-------|-------|
@@ -220,7 +220,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-POS-02: Add Item to Cart
+### 1.3.2. TC-POS-02: Add Item to Cart
 
 | Field | Value |
 |-------|-------|
@@ -234,7 +234,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-POS-03: Cart Total Calculation
+### 1.3.3. TC-POS-03: Cart Total Calculation
 
 | Field | Value |
 |-------|-------|
@@ -257,7 +257,7 @@
 | Multiple items | $40.00 | $4.00 | $0.00 | $44.00 |
 | With 10% discount | $40.00 | $4.00 | $4.00 | $40.00 |
 
-### TC-POS-04: Payment Card Validation (Luhn)
+### 1.3.4. TC-POS-04: Payment Card Validation (Luhn)
 
 | Field | Value |
 |-------|-------|
@@ -281,7 +281,7 @@
 | 0000000000000000 | ❌ | Invalid |
 | 4532015112830367 | ❌ | Off by one digit |
 
-### TC-POS-05: Review Rating Validation
+### 1.3.5. TC-POS-05: Review Rating Validation
 
 | Field | Value |
 |-------|-------|
@@ -306,7 +306,7 @@
 | 6 | ❌ | Above maximum |
 | -1 | ❌ | Negative |
 
-### TC-POS-06: Order Persistence
+### 1.3.6. TC-POS-06: Order Persistence
 
 | Field | Value |
 |-------|-------|
@@ -320,7 +320,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-POS-07: Review Persistence & Aggregation
+### 1.3.7. TC-POS-07: Review Persistence & Aggregation
 
 | Field | Value |
 |-------|-------|
@@ -334,7 +334,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-POS-08: Cart Endpoints
+### 1.3.8. TC-POS-08: Cart Endpoints
 
 | Field | Value |
 |-------|-------|
@@ -348,7 +348,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-POS-09: Checkout Flow
+### 1.3.9. TC-POS-09: Checkout Flow
 
 | Field | Value |
 |-------|-------|
@@ -362,7 +362,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-POS-10: Review Submission
+### 1.3.10. TC-POS-10: Review Submission
 
 | Field | Value |
 |-------|-------|
@@ -378,9 +378,9 @@
 
 ---
 
-## Package: common/
+## 1.4. Package: `common/`
 
-### TC-COM-01: Custom Exception Handling
+### 1.4.1. TC-COM-01: Custom Exception Handling
 
 | Field | Value |
 |-------|-------|
@@ -394,7 +394,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-COM-02: DTO Validation & Serialization
+### 1.4.2. TC-COM-02: DTO Validation & Serialization
 
 | Field | Value |
 |-------|-------|
@@ -408,7 +408,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-COM-03: Exception Mapping in Controllers
+### 1.4.3. TC-COM-03: Exception Mapping in Controllers
 
 | Field | Value |
 |-------|-------|
@@ -424,9 +424,9 @@
 
 ---
 
-## End-to-End Flows (Cross-Package)
+## 1.5. End-to-End Flows (Cross-Package)
 
-### TC-E2E-01: Complete Checkout Flow
+### 1.5.1. TC-E2E-01: Complete Checkout Flow
 
 | Field | Value |
 |-------|-------|
@@ -439,7 +439,7 @@
 | **Actual Result** | |
 | **Status** | ⬜ |
 
-### TC-E2E-02: User Registration & Review Flow
+### 1.5.2. TC-E2E-02: User Registration & Review Flow
 
 | Field | Value |
 |-------|-------|
@@ -456,7 +456,7 @@
 
 # 2. Test Data Requirements
 
-## Security Package Test Data
+## 2.1. Security Package Test Data
 ```java
 // Users
 User validUser = User.builder()
@@ -472,7 +472,7 @@ User adminUser = User.builder()
     .build();
 ```
 
-## Inventory Package Test Data
+## 2.2. Inventory Package Test Data
 ```java
 // Books
 Book book1 = Book.builder()
@@ -492,7 +492,7 @@ Book book2 = Book.builder()
     .build();
 ```
 
-## POS Package Test Data
+## 2.3. POS Package Test Data
 ```java
 // Cart with items
 Cart cart = Cart.builder()
@@ -517,7 +517,7 @@ Payment payment = Payment.builder()
 
 # 3. Test Procedures
 
-## Unit Tests (Per Package)
+## 3.1. Unit Tests (Per Package)
 ```bash
 # All unit tests
 mvn clean test
@@ -532,7 +532,7 @@ mvn test -Dtest="com.bookstore.pos.**Test"
 mvn test -Dtest="com.bookstore.inventory.**Test"
 ```
 
-## Integration Tests (Per Package)
+## 3.2. Integration Tests (Per Package)
 ```bash
 # All integration tests
 mvn clean verify
@@ -544,7 +544,7 @@ mvn verify -Dtest="com.bookstore.security.**IntegrationTest"
 mvn verify -Dtest="com.bookstore.pos.**IntegrationTest"
 ```
 
-## System/E2E Tests
+## 3.3. System/E2E Tests
 ```bash
 # System tests
 mvn verify -Dtest="com.bookstore.**FlowTest"
