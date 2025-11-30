@@ -6,5 +6,10 @@ _This Wiki houses the project's relevant technical documentation._
 
 # List of Documentation
 ## Architectural and Technical Design Documents (TDD)
-1. [Data Design (Milestone-02)](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Data-Design-%E2%80%90-(Milestone-02))
-2. [Data Design (Normalized - 3NF)](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Data-Design-(Normalized-Schema-%E2%80%90-3NF-Form))
+1. [Data Design _(Milestone-02)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Data-Design-%E2%80%90-(Milestone-02))
+2. [Data Design _(Normalized - 3NF)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Data-Design-(Normalized-Schema-%E2%80%90-3NF-Form))
+
+## Verification and Validation
+1. [Software Testing Plan _(STP)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Software-Test-Plan-_(STP)_)
+2. [Test Design Specification](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Test-Design-Specification-_(TDS)_)
+3. [Verification and Validation _(V&V)_ Plan](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Verification-and-Validation-_(V&V)_-Plan)
