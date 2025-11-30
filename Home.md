@@ -10,6 +10,6 @@ _This Wiki houses the project's relevant technical documentation._
 2. [Data Design _(Normalized - 3NF)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Data-Design-(Normalized-Schema-%E2%80%90-3NF-Form))
 
 ## Verification and Validation
-1. [Software Testing Plan _(STP)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Software-Test-Plan-_(STP)_)
-2. [Test Design Specification](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Test-Design-Specification-_(TDS)_)
-3. [Verification and Validation _(V&V)_ Plan](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Verification-and-Validation-_(V&V)_-Plan)
+1. [Software Testing Plan _(STP)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Software-Test-Plan-(STP))
+2. [Test Design Specification _(TDS)_](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Test-Design-Specification-(TDS))
+3. [Verification and Validation _(V&V)_ Plan](https://github.com/MartinS416/SYSC4806_group_25_online_book_store/wiki/Verification-and-Validation-(V&V)-Plan)
