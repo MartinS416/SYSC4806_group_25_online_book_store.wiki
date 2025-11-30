@@ -2,7 +2,7 @@
 
 _This Wiki houses the project's relevant technical documentation._
 
-**Author[s]**: _@fareenlavji_
+**Author[s]**: _[@fareenlavji](https://github.com/fareenlavji)_
 
 # List of Documentation
 ## Architectural and Technical Design Documents (TDD)
